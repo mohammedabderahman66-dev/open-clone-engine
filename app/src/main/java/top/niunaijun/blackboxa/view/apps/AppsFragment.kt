@@ -76,7 +76,7 @@ class AppsFragment : Fragment() {
             viewBinding.stateView.showEmpty()
 
             mAdapter =
-                RVAdapter<AppInfo>(requireContext(), AppsAdapter()).bind(viewBinding.recyclerView)
+                RVAdapter<AppInfo>(requireContext(), AppsAdapter(userID)).bind(viewBinding.recyclerView)
 
             viewBinding.recyclerView.adapter = mAdapter
             

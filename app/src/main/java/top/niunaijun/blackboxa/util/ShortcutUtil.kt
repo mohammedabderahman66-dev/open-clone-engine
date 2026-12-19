@@ -5,9 +5,7 @@ import android.content.Intent
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
-import androidx.core.graphics.drawable.toBitmap
 import com.afollestad.materialdialogs.MaterialDialog
-import com.afollestad.materialdialogs.input.input
 import top.niunaijun.blackboxa.R
 import top.niunaijun.blackboxa.app.App
 import top.niunaijun.blackboxa.app.AppManager
@@ -20,39 +18,34 @@ object ShortcutUtil {
 
 
     
-    fun createShortcut(context: Context,userID: Int, info: AppInfo) {
-
-        if (ShortcutManagerCompat.isRequestPinShortcutSupported(context)) {
-            val labelName = info.name + userID
-            val intent = Intent(context, ShortcutActivity::class.java)
-                .setAction(Intent.ACTION_MAIN)
-                .putExtra("pkg", info.packageName)
-                .putExtra("userId", userID)
-            MaterialDialog(context).show {
-                title(res = R.string.app_shortcut)
-                input(
-                    hintRes = R.string.shortcut_name,
-                    prefill = labelName
-                ) { _, input ->
-
-                    val shortcutInfo: ShortcutInfoCompat =
-                        ShortcutInfoCompat.Builder(context, info.packageName + userID)
-                            .setIntent(intent)
-                            .setShortLabel(input)
-                            .setLongLabel(input)
-                            .setIcon(IconCompat.createWithBitmap(info.icon!!.toBitmap()))
-                            .build()
-
-                    ShortcutManagerCompat.requestPinShortcut(context, shortcutInfo, null)
-                    showAllowPermissionDialog(context)
-                }
-                positiveButton(R.string.done)
-                negativeButton(R.string.cancel)
-            }
-
-        } else {
+    /**
+     * Pins a home-screen shortcut for a cloned app. The label is always the original app name
+     * and the icon is the original icon plus a green badge with the instance number.
+     */
+    fun createShortcut(context: Context, userID: Int, info: AppInfo) {
+        if (!ShortcutManagerCompat.isRequestPinShortcutSupported(context)) {
             toast(R.string.cannot_create_shortcut)
+            return
         }
+
+        val intent = Intent(context, ShortcutActivity::class.java)
+            .setAction(Intent.ACTION_MAIN)
+            .putExtra("pkg", info.packageName)
+            .putExtra("userId", userID)
+
+        val baseIcon = info.icon ?: context.packageManager.defaultActivityIcon
+        val badged = BadgeIcon.create(baseIcon, userID + 1)
+
+        val shortcutInfo: ShortcutInfoCompat =
+            ShortcutInfoCompat.Builder(context, info.packageName + userID)
+                .setIntent(intent)
+                .setShortLabel(info.name)
+                .setLongLabel(info.name)
+                .setIcon(IconCompat.createWithBitmap(badged))
+                .build()
+
+        ShortcutManagerCompat.requestPinShortcut(context, shortcutInfo, null)
+        showAllowPermissionDialog(context)
     }
 
     private fun showAllowPermissionDialog(context: Context){

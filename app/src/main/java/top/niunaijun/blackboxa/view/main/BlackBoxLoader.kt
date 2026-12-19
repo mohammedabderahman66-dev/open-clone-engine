@@ -236,12 +236,8 @@ class BlackBoxLoader {
                                 }
 
                                 override fun isHideRoot(): Boolean {
-                                    return try {
-                                        mHideRoot
-                                    } catch (e: Exception) {
-                                        Log.e(TAG, "Error checking hideRoot: ${e.message}")
-                                        false
-                                    }
+                                    // Root hiding is intentionally not supported.
+                                    return false
                                 }
 
                                 override fun isEnableDaemonService(): Boolean {

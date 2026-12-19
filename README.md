@@ -11,11 +11,19 @@ An open-source Android virtual-app engine for running **multiple instances of th
 - **Open isolation** instead of total isolation: each instance has a per-app policy deciding what it shares with the real system (storage, contacts/calendar/media providers, Google accounts and sync, camera/gallery intents) and what stays private.
 - Instances shown on the **home screen** as pinned shortcuts with a custom name and icon, launching directly without opening the manager app.
 - Works on **any** Android device (no Samsung/Knox dependency), minSdk 21.
-- No ads, no telemetry, no accounts.
+- No ads, no telemetry, no accounts. The upstream log uploader (which sent logcat and device info to a third-party server) has been **removed**; nothing leaves the device.
 
 ## Non-goals / ما لا نبنيه
 
 This project is for personal use, such as running several accounts you own of the same app. It will **not** include features designed to hide the virtual environment from apps' integrity, security or anti-cheat checks, and such contributions will not be accepted. Many online games and banking apps detect virtual environments and may restrict accounts; use at your own risk and respect each app's terms of service.
+
+## Changes from upstream / ما تغيّر عن الأصل
+
+- Removed the remote log uploader and its hard-coded chat id; crash reports stay local.
+- Removed ~170 unneeded or vendor-specific permissions (SMS, call log, install/delete packages, read logs, background location, body sensors, vendor launcher/badge permissions, etc.).
+- Removed the "Hide Root" option; the engine always reports the truth about root.
+- Pinned shortcuts keep the original app name and icon, plus a **green numbered badge** (instance 1, 2, 3…) shown on the shortcut and in the app list. Renaming and icon changing are intentionally not offered.
+- Arabic translation (RTL) added.
 
 ## Build
 

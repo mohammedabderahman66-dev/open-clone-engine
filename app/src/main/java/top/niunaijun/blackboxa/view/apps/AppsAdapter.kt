@@ -20,7 +20,7 @@ import androidx.recyclerview.widget.RecyclerView
 
 
 
-class AppsAdapter : RVHolderFactory() {
+class AppsAdapter(private val userId: Int = 0) : RVHolderFactory() {
     
     companion object {
         private const val TAG = "AppsAdapter"
@@ -30,15 +30,15 @@ class AppsAdapter : RVHolderFactory() {
 
     override fun createViewHolder(parent: ViewGroup?, viewType: Int, item: Any): RVHolder<out Any> {
         return try {
-            AppsVH(inflate(R.layout.item_app, parent))
+            AppsVH(inflate(R.layout.item_app, parent), userId)
         } catch (e: Exception) {
             Log.e(TAG, "Error creating ViewHolder: ${e.message}")
             
-            FallbackAppsVH(inflate(R.layout.item_app, parent))
+            FallbackAppsVH(inflate(R.layout.item_app, parent), userId)
         }
     }
 
-    class AppsVH(itemView: View) : RVHolder<AppInfo>(itemView) {
+    class AppsVH(itemView: View, private val userId: Int) : RVHolder<AppInfo>(itemView) {
         val binding = ItemAppBinding.bind(itemView)
         private var currentIcon: Drawable? = null
         private var isAttached = false
@@ -69,7 +69,8 @@ class AppsAdapter : RVHolderFactory() {
                 
                 
                 binding.name.text = item.name ?: "Unknown App"
-                
+                binding.instanceBadge.text = (userId + 1).toString()
+                binding.instanceBadge.visibility = View.VISIBLE
                 
                 if (item.isXpModule) {
                     binding.cornerLabel.visibility = View.VISIBLE
