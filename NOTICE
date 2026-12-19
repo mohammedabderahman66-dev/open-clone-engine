@@ -1,0 +1,6 @@
+Open Clone Engine
+This project is a derivative work of NewBlackbox (https://github.com/ALEX5402/NewBlackbox),
+which is itself based on BlackBox and VirtualApp. Licensed under the Apache License, Version 2.0.
+Third-party components bundled by upstream include Dobby, xDL, BlackReflection, FreeReflection,
+AndroidHiddenApiBypass and Pine; see their repositories for their respective licenses.
+Original copyright notices remain with their respective authors.
